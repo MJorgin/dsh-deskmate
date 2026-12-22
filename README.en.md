@@ -1,4 +1,4 @@
-[简体中文](README.md) · **English**　｜　[Install](#install) · [Try steering](#try-steering) · [Update frequency](#update-frequency) · [FAQ](#faq)
+[简体中文](README.md) · **English**　｜　[Model and token usage](#model-and-token-usage) · [Install](#install) · [Try steering](#try-steering) · [Update frequency](#update-frequency) · [How it works](#how-it-works) · [FAQ](#faq)
 
 <p align="center">
   <img src="assets/deskmate-en.png" width="650" alt="Deskmate for DeepSeek Harness · See where the work is headed.">
@@ -20,9 +20,17 @@ If it’s on track, a glance is enough. If it’s headed the wrong way or you re
 
 Want to follow every step or just check in occasionally? [Choose how often you hear from DSH](#update-frequency). For a quiet run, just ask for the final result.
 
+## Model and token usage
+
+**Which model writes the updates?** The one you selected for the current DSH chat. We used DeepSeek V4.1 Flash for the inventory example below. Deskmate needs no extra API key and makes no separate model requests for updates.
+
+**Does it use extra tokens?** Yes. The guidance added to the system prompt and any reminders count as **input tokens**. The updates the model writes count as **output tokens**. If later requests include that text, it counts toward their input too. On a metered plan, the extra cost depends on your model, the length of the task and how often you get updates.
+
+To reduce token usage, try **Long** mode or a longer custom interval. The system prompt guidance still uses input tokens even when the model stays quiet.
+
 ## Install
 
-In the DSH sidebar, open **Plugins → Add plugin**, paste this URL, then enable **Deskmate**. It starts in **Standard** mode and uses your current model. No extra API key is required.
+In the DSH sidebar, open **Plugins → Add plugin**, paste this URL, then enable **Deskmate**. It starts in **Standard** mode.
 
 ```text
 https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
@@ -84,7 +92,19 @@ For a reminder after **45 seconds** of silence, choose **Custom**, enter `45`, s
 
 <img src="assets/interval-en.png" width="600" alt="Preview of Deskmate’s English settings panel with Custom selected and the interval set to 45 seconds.">
 
-**The interval controls reminders. The model decides when to speak.** Deskmate checks the time between steps. If a command takes two minutes, a 45-second reminder has to wait until that command finishes.
+**The interval controls reminders.** The model may volunteer an update early or skip a reminder.
+
+## How it works
+
+When enabled, Deskmate uses DSH’s `systemPrompt.section()` to add [guidance](prompts.js) to the main chat’s existing system prompt. It asks the model to briefly flag confirmed findings, blockers and decisions that need your input.
+
+Deskmate tracks the time since the last update or reminder, batches of tool calls and tool errors locally. **It checks whether a reminder is due only when DSH is ready for the next step.** Suppose you set a custom interval of 45 seconds.
+
+1. DSH says, “I’ll check the original records,” then runs a command that takes two minutes.
+2. At 45 seconds, the command is still running. Deskmate leaves it alone and sends no request.
+3. Two minutes in, DSH is ready to continue. Deskmate adds a reminder to the next request asking the model to share what it found. After reviewing the results, the model might say, “One return is missing from the total. I’ll double-check the date.”
+
+If you steer the task, DSH delivers your message at the next step. Deskmate prompts the model to address it first, even if 45 seconds haven’t passed. [See what triggers a reminder](index.js)
 
 <details>
 <summary>When does the clock reset? What if a tool fails?</summary>
@@ -106,9 +126,9 @@ DSH delivers your message at the next step. Deskmate prompts the model to share 
 
 No. The model writes short, visible updates about confirmed findings, obstacles and choices that need your input. Deskmate never reads or displays private reasoning.
 
-### Why do I see injected context? Does it cost extra?
+### Where can I see what Deskmate sent to the model?
 
-Deskmate includes guidance and reminders in the existing model request. To inspect a reminder, open the turn’s context view below the reply and look for `deskmate` in the injected content. The plugin makes no separate model requests. The prompts and visible updates use tokens, which may increase metered costs.
+Open the turn’s context view below the reply. If Deskmate added a reminder to a request during that turn, look for `deskmate` in the injected content to read it.
 
 ### Does the plugin store my conversations?
 
