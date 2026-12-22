@@ -4,33 +4,21 @@
   <img src="assets/deskmate-en.png" width="650" alt="Deskmate for DeepSeek Harness · See where the work is headed.">
 </p>
 
-# You asked for one brighter button. Why did every page change?
+# Work with DSH as if you were sitting side by side
 
-You ask DeepSeek Harness (DSH) to brighten the **Pay** button at checkout. It reads a few files. Everything looks fine until you open the preview and see that the buttons on the sign-in and cart pages changed too.
+You give DeepSeek Harness (DSH) a task and switch to something else. A few minutes later, you check back. It’s read a dozen files, and you still want to ask, **“How’s it going? What have you found?”**
 
-**Deskmate** is a DSH plugin that prompts the model to share a quick update in the same chat, the way a teammate sitting next to you might. When you hear what it plans to change, you have a chance to step in.
+**Deskmate** is a DSH plugin inspired by the way **Codex** shares progress as it works. It prompts DSH to drop a sentence or two into the same chat about what it’s learned, where it’s stuck, or what it plans to do next.
 
-**Here’s how that conversation might go.**
+If it’s on track, a glance is enough. If it’s headed the wrong way or you remember something you left out, you can jump in just as you would with a teammate at the next desk.
 
-> **You**　Make the Pay button a bit brighter at checkout.
+> **DSH**　The last few reports all mention this issue. I’ll look further back to see when it first showed up.
 >
-> **DSH**　It shares a style with the sign-in button. I’m going to brighten the default color for primary buttons.
+> **You**　Oh, I forgot to mention we shipped a fix last Friday. I want to know if anyone’s seen it since.
 >
-> **You, mid-task**　Hold on. Checkout only. Leave the other pages alone.
->
-> **DSH**　Got it. I’ll set the color just for the Pay button on the checkout page.
+> **DSH**　Got it. I’ll stick to reports that came in after Friday’s fix.
 
-## When it helps
-
-Deskmate is most useful when a task takes several steps and you know something the model doesn’t.
-
-| You ask DSH to… | You hear… | You can jump in with… |
-| --- | --- | --- |
-| Calculate last week’s sales | “I found all the orders created last week.” | “Use the payment date and subtract refunds.” |
-| Diagnose slow image uploads | “I’ll check how long the server takes to receive each image.” | “It freezes as soon as I pick a photo, before I hit Upload.” |
-| Summarize customer feedback | “I’ve ranked the issues by ticket count.” | “One customer filed a dozen tickets. Count each customer once per issue.” |
-
-For a quick question or a one-line translation, expect a direct answer. Want quiet for a longer task? Add “Just give me the final result” to your request.
+Want to follow every step or just check in occasionally? [Choose how often you hear from DSH](#update-frequency). For a quiet run, just ask for the final result.
 
 ## Install
 
@@ -112,7 +100,7 @@ For a reminder after **45 seconds** of silence, choose **Custom**, enter `45`, s
 
 ### DSH already supports steering. What does Deskmate add?
 
-DSH delivers your message at the next step. Deskmate helps you spot **when to send it**. You might let “Reading a stylesheet” go by. Hearing “I’ll change the default button color across the site” gives you a reason to speak up.
+DSH delivers your message at the next step. Deskmate prompts the model to share enough progress for you to spot **when to jump in**. “Read 12 files” tells you little about how DSH understood the task. “I’ll look further back” is your cue to mention Friday’s fix.
 
 ### Does it show the model’s private reasoning?
 
