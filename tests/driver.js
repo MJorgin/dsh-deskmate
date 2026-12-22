@@ -49,10 +49,15 @@ export function apply(ctx) {
       m.content.some(c => c.type === 'text' && c.text.includes('只查蓝色样本')))
     const guide = messages.some(m => m.source?.sections?.some(section =>
       section.name === 'deskmate:collaboration' && m.content[section.contentIndex]?.text?.trim()))
+    if (mode === 'locale') {
+      const copy = messages.flatMap(m => m.source?.sections?.filter(s => s.name === 'deskmate:collaboration')
+        .map(s => m.content[s.contentIndex].text) ?? [])
+      log({ localized: { guide: copy[0], notice: hints[0]?.source.summary } })
+    }
     log({ step, guide, changed, hints: hints.map(m => m.source.reason) })
     const parts = []
     if (step === 1 && mode !== 'direct') {
-      if (mode !== 'quiet') parts.push(prose('我先核对样本的颜色。'))
+      if (mode !== 'quiet' && mode !== 'locale') parts.push(prose('我先核对样本的颜色。'))
       parts.push(read(mode === 'failure' ? 'absent.txt' : 'red.txt'))
     } else if (mode === 'interval' && step <= 4) {
       parts.push(read(step % 2 ? 'red.txt' : 'blue.txt'))

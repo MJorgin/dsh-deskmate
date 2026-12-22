@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Deskmate",
-    "description": "Follow progress and steer work in chat. Choose a preset or set your own interval in seconds or minutes."
+    "description": "Hear what DSH has found and steer it while it works.",
+    "detail": "docs/DETAIL.md"
   }
 }

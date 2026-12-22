@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "邻座",
-    "description": "在对话里看进展，随时插话。可以选短、标准、长，也可以自己定间隔。"
+    "description": "让 DSH 边做边说，方向偏了就插句话。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

@@ -37,16 +37,16 @@ For a quick question or a one-line translation, expect a direct answer. Want qui
 In the DSH sidebar, open **Plugins → Add plugin**, paste this URL, then enable **Deskmate**. It starts in **Standard** mode and uses your current model. No extra API key is required.
 
 ```text
-https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.0/dsh-deskmate-0.3.0.tgz
+https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
 ```
 
 <details>
 <summary>Local install, CLI and compatibility</summary>
 
-You can also [download the package](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.0/dsh-deskmate-0.3.0.tgz) and paste the file’s absolute path into **Add plugin**. To install from the CLI for the desktop profile, run the following command.
+You can also [download the package](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz) and paste the file’s absolute path into **Add plugin**. To install from the CLI for the desktop profile, run the following command.
 
 ```sh
-dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.0/dsh-deskmate-0.3.0.tgz
+dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
 ```
 
 Tested on macOS with DSH Desktop 0.3.0-rc.4. If you still see the old options after upgrading, let the current task finish, then quit and reopen DSH.
@@ -79,18 +79,22 @@ The screenshot below shows a separate run with seven documents from the North st
 
 ## Update frequency
 
-Open **Plugins → Deskmate → Configure**. The settings panel is in Chinese. Under **进展间隔** (update interval), pick a mode and click **保存** (Save). The new setting takes effect at the next check. Start with Standard if you’re unsure.
+Open **Plugins → Installed → Deskmate**. Pick an **Update interval** on the plugin page and click **Save**. The new setting takes effect at the next check. Start with Standard if you’re unsure.
+
+The panel follows DSH’s interface language. Switch between English and Chinese in **Settings → General → Language**. Your interval stays the same. In chat, Deskmate asks the model to use the language of your request.
+
+Still on v0.3.0? Scroll down to **Components** and click **Deskmate ›** to open the original settings page.
 
 | How you want to work | Setting | When Deskmate prompts the model |
 | --- | --- | --- |
-| Follow each step while debugging | 短模式 · Short | After each batch of tool calls |
-| Check in while doing other work | **标准模式 · Standard (default)** | After 3 batches without an update or about 1 minute of silence |
-| Leave it running and hear the highlights | 长模式 · Long | After 8 batches without an update or about 3 minutes of silence |
-| Get occasional updates during a long file review | 自定义 · Custom | After your chosen quiet period, regardless of batch count |
+| Follow each step while debugging | Short | After each batch of tool calls |
+| Check in while doing other work | **Standard (default)** | After 3 batches without an update or about 1 minute of silence |
+| Leave it running and hear the highlights | Long | After 8 batches without an update or about 3 minutes of silence |
+| Get occasional updates during a long file review | Custom | After your chosen quiet period, regardless of batch count |
 
-For a reminder after **45 seconds** of silence, choose **自定义**, enter `45`, select **秒** (seconds) and click **保存**. Use whole numbers from 1 to 86,400 for seconds or 1 to 1,440 for **分钟** (minutes). Switching to a preset keeps your last saved custom interval.
+For a reminder after **45 seconds** of silence, choose **Custom**, enter `45`, select **seconds** and click **Save**. Use whole numbers from 1 to 86,400 for seconds or 1 to 1,440 for minutes. Switching to a preset keeps your last saved custom interval.
 
-<img src="assets/interval.png" width="600" alt="Deskmate’s Chinese settings panel with Custom selected and the interval set to 45 seconds.">
+<img src="assets/interval-en.png" width="600" alt="Preview of Deskmate’s English settings panel with Custom selected and the interval set to 45 seconds.">
 
 **The interval controls reminders. The model decides when to speak.** Deskmate checks the time between steps. If a command takes two minutes, a 45-second reminder has to wait until that command finishes.
 

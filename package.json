@@ -1,6 +1,6 @@
 {
   "name": "dsh-deskmate",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "MJorgin",
   "homepage": "https://github.com/MJorgin/dsh-deskmate",
   "repository": {
@@ -22,11 +22,13 @@
     "host.js",
     "client.js",
     "index.js",
+    "prompts.js",
     "cordis.patch.yml",
     "assets",
     "screenshots.json",
     "locale",
-    "icon.svg"
+    "icon.svg",
+    "docs"
   ],
   "icon": "./icon.svg",
   "engines": {

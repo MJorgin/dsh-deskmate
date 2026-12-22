@@ -37,16 +37,16 @@
 在 DSH 侧栏打开 **插件 → 添加插件**，粘贴下面的地址。安装后启用「邻座」，默认就是**标准模式**。沿用当前模型，无需另外配置 API Key。
 
 ```text
-https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.0/dsh-deskmate-0.3.0.tgz
+https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
 ```
 
 <details>
 <summary>本地安装、命令行和兼容性</summary>
 
-也可以[下载安装包](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.0/dsh-deskmate-0.3.0.tgz)，在「添加插件」里粘贴文件的绝对路径。使用桌面版配置的 CLI 用户可以运行以下命令。
+也可以[下载安装包](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz)，在「添加插件」里粘贴文件的绝对路径。使用桌面版配置的 CLI 用户可以运行以下命令。
 
 ```sh
-dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.0/dsh-deskmate-0.3.0.tgz
+dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
 ```
 
 已在 macOS 上的 DSH 0.3.0-rc.4 桌面版验证。升级后如果还显示旧选项，等当前任务结束，退出并重新打开 DSH。
@@ -79,7 +79,11 @@ dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/release
 
 ## 调整间隔
 
-打开 **插件 → 邻座 → 配置 → 进展间隔**，选好后点「保存」。下次检查时就会用上新设置。拿不准就先用标准模式。
+打开 **插件 → 已安装 → 邻座**，在详情页直接选择「进展间隔」，点「保存」。下次检查时就会用上新设置。拿不准就先用标准模式。
+
+设置跟随 DSH 的界面语言。到 **设置 → 通用设置 → 语言** 切换中文或英文，已保存的间隔会保留。对话里的进展优先用你提问的语言。
+
+如果你还在用 v0.3.0，往下滚到「包含的组件」，再点一次「邻座 ›」就能找到设置。
 
 | 你希望怎么配合 | 选哪个 | 多久提醒模型一次 |
 | --- | --- | --- |

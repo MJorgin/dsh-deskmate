@@ -73,6 +73,7 @@ test('DSH installs the tarball and admits progress and steering in the original 
     assert.match(output, /检查结束/)
     const rows = readFileSync(trace, 'utf8').trim().split('\n').map(line => JSON.parse(line))
     return {
+      localized: rows.filter(r => r.localized).map(r => r.localized),
       requests: rows.filter(r => r.step),
       blocks: rows.flatMap(r => r.blocks ? [r.blocks] : []),
       results: rows.flatMap(r => r.result ? [r.result] : []),
@@ -104,6 +105,16 @@ test('DSH installs the tarball and admits progress and steering in the original 
     assert.deepEqual(requests[1].hints, ['steer'])
     assert.deepEqual(results, ['success', 'success'])
     assert.deepEqual(blocks, [['text', 'tool-call'], ['text', 'tool-call'], ['text']])
+  })
+  await t.test('host instructions and visible notices use the DSH language preference', () => {
+    const base = readFileSync(patch, 'utf8')
+    for (const [lang, expected] of [['zh', /邻座/], ['en', /Deskmate/]]) {
+      writeFileSync(patch, base + `- insert:\n    - id: locale\n      name: "@deepseek-ai/dsh-client-locale"\n      config:\n        preference: ${lang}\n`)
+      const { localized } = check('locale')
+      assert.match(localized[0].guide.split('\n')[0], expected)
+      assert.match(localized[1].notice, expected)
+    }
+    writeFileSync(patch, base)
   })
   await t.test('the installed host uses the selected interval from a DSH profile', () => {
     const base = readFileSync(patch, 'utf8')

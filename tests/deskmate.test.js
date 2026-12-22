@@ -8,12 +8,16 @@ const child = { header: { origin: 'subagent', delegationDepth: 1 } }
 const call = { type: 'tool-call', name: 'read', arguments: '{}' }
 
 // Only replace the host boundary. Feed the plugin the same event sequence as DSH.
-function setup(config) {
+function setup(config, locale) {
   const hooks = new Map()
   const sections = []
   const cleanup = []
   const session = { header: { delegationDepth: 0 } }
   const ctx = {
+    get(key) {
+      assert.equal(key, 'configEditor')
+      return locale && { entries: () => [{ options: { id: 'locale', config: locale } }] }
+    },
     effect(fn) { cleanup.push(fn()) },
     on(key, fn) { hooks.set(key, fn); return () => hooks.delete(key) },
     systemPrompt: {
@@ -259,4 +263,25 @@ test('sessions, delegated workers and subsequent turns never share reminders', a
   for (const dispose of d.cleanup) dispose?.()
   assert.equal(d.sections.length, 0)
   assert.equal(notes(await d.before(3, { turn: 2, messages: [human('改一下')] })).length, 0)
+})
+
+test('all modes follow DSH locale changes while prioritizing the language of the user', async () => {
+  for (const interval of ['short', 'standard', 'long', 'custom']) {
+    const locale = { preference: 'zh-CN' }
+    const d = setup({ interval, customSeconds: 45 }, locale)
+    assert.match(intro(d), /邻座/)
+    if (interval === 'custom') assert.match(intro(d), /45 秒/)
+    d.batch(1, { error: true })
+    assert.match(notes(await d.before(2))[0].source.summary, /邻座/)
+    locale.preference = 'en-US'
+    assert.match(intro(d), /Deskmate/)
+    assert.match(intro(d), /user’s language/)
+    if (interval === 'custom') assert.match(intro(d), /45 seconds/)
+    d.batch(2)
+    const hint = notes(await d.before(3, { messages: [human('wait')] }))[0]
+    assert.match(hint.source.summary, /Deskmate/)
+    assert.doesNotMatch(JSON.stringify(hint), /\p{Script=Han}/u)
+    locale.preference = 'fr'
+    assert.match(intro(d), /Deskmate/)
+  }
 })
