@@ -1,6 +1,6 @@
 {
   "name": "dsh-deskmate",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": "MJorgin",
   "homepage": "https://github.com/MJorgin/dsh-deskmate",
   "repository": {
@@ -28,12 +28,13 @@
     "screenshots.json",
     "locale",
     "icon.svg",
-    "docs"
+    "docs",
+    "README.en.md"
   ],
   "icon": "./icon.svg",
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0 || ^0.4.0-rc.1"
   },
   "dsh": {
     "client": {
@@ -53,5 +54,8 @@
     "deskmate",
     "邻座"
   ],
-  "private": true
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

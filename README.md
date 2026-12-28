@@ -30,22 +30,30 @@
 
 ## 安装
 
-在 DSH 侧栏打开 **插件 → 添加插件**，粘贴下面的地址。安装后启用「邻座」，默认就是**标准模式**。
+在 DSH 侧栏打开 **插件 → 已安装 → 添加插件**，输入下面的包名，点 **安装**。只填包名，无需输入 `npm install`。
 
 ```text
-https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
+dsh-deskmate
 ```
+
+安装后在「已安装」里启用**邻座**。首次使用默认**标准**模式。已有用户可以在同一输入框填 `dsh-deskmate@0.3.2` 更新，保留原来的提醒间隔。如果镜像暂时找不到新版，把安装源切到 **npm 官方源** 再试。
+
+**兼容性**　邻座 0.3.2 支持 DSH 0.3.x（从 0.3.0-rc.4 起）和 0.4.x（含 0.4.0-rc.1）。已在 macOS 的 DSH 0.4.0-rc.1 上验证。升级后如果仍显示旧选项，等当前任务结束，退出并重新打开 DSH。
 
 <details>
-<summary>本地安装、命令行和兼容性</summary>
+<summary>从 GitHub、本地文件或命令行安装</summary>
 
-也可以[下载安装包](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz)，在「添加插件」里粘贴文件的绝对路径。使用桌面版配置的 CLI 用户可以运行以下命令。
+也可以复制下面的地址到「添加插件」，或[下载同一个安装包](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.2/dsh-deskmate-0.3.2.tgz)，填入文件的绝对路径。
 
-```sh
-dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
+```text
+https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.2/dsh-deskmate-0.3.2.tgz
 ```
 
-已在 macOS 上的 DSH 0.3.0-rc.4 桌面版验证。升级后如果还显示旧选项，等当前任务结束，退出并重新打开 DSH。
+使用 DSH 命令行安装到桌面版配置时，运行以下命令。
+
+```sh
+dsh plugin --profile desktop add dsh-deskmate@0.3.2
+```
 
 </details>
 
