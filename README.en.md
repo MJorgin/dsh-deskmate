@@ -30,22 +30,30 @@ To reduce token usage, try **Long** mode or a longer custom interval. The system
 
 ## Install
 
-In the DSH sidebar, open **Plugins → Add plugin**, paste this URL, then enable **Deskmate**. It starts in **Standard** mode.
+In the DSH sidebar, open **Plugins → Installed → Add plugin**, enter the package name below and click **Install**. Leave out `npm install`.
 
 ```text
-https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
+dsh-deskmate
 ```
+
+Enable **Deskmate** under **Installed**. New installations start in **Standard** mode. To update and keep your reminder interval, enter `dsh-deskmate@0.3.2` in the same field. If the mirror does not list the new version yet, switch to the **official npm registry** and try again.
+
+**Compatibility**　Deskmate 0.3.2 supports DSH 0.3.x (starting with 0.3.0-rc.4) and 0.4.x (including 0.4.0-rc.1). Tested with DSH 0.4.0-rc.1 on macOS. If the old options still appear, let the current task finish, then quit and reopen DSH.
 
 <details>
-<summary>Local install, CLI and compatibility</summary>
+<summary>Install from GitHub, a local file or the CLI</summary>
 
-You can also [download the package](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz) and paste the file’s absolute path into **Add plugin**. To install from the CLI for the desktop profile, run the following command.
+Paste this URL into **Add plugin** or [download the same package](https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.2/dsh-deskmate-0.3.2.tgz) and enter its absolute path.
 
-```sh
-dsh plugin --profile desktop add https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.1/dsh-deskmate-0.3.1.tgz
+```text
+https://github.com/MJorgin/dsh-deskmate/releases/download/v0.3.2/dsh-deskmate-0.3.2.tgz
 ```
 
-Tested on macOS with DSH Desktop 0.3.0-rc.4. If you still see the old options after upgrading, let the current task finish, then quit and reopen DSH.
+To install in the desktop profile using the DSH CLI, run the following command.
+
+```sh
+dsh plugin --profile desktop add dsh-deskmate@0.3.2
+```
 
 </details>
 
